@@ -28,7 +28,7 @@ const Navbar = () => {
         user ? <UserButton /> : (
           <button
             onClick={openSignIn}
-            className='flex items-center gapt-2 rounded-full text-sm cursor-pointer bg-primary text-white px-10 py-2.5'>
+            className='flex items-center gapt-2 rounded-full text-sm cursor-pointer bg-purple-600 hover:bg-purple-800 duration-150 text-white px-10 py-2.5'>
             Get Started
             <ArrowRight className='w-4 h-4' />
           </button>

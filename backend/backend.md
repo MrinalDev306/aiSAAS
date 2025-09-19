@@ -8,3 +8,4 @@
     - nodemon
     - @neondatabase/serverless
     - @clerk/express
+    - openai

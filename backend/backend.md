@@ -7,3 +7,4 @@
     - multer 
     - nodemon
     - @neondatabase/serverless
+    - @clerk/express

@@ -1,11 +1,12 @@
 import React from 'react'
 import { AiToolsData } from '../assets/assets'
 import { useNavigate } from 'react-router-dom'
+import {useUser} from '@clerk/clerk-react'
 
-
+// tool
 const AiTools = () => {
-    const navigate=useNavigate()
-    const{user}=userUser()
+    const navigate= useNavigate()
+    const{user}= useUser()
   return (
     <div className='px-4 sm:px-20 xl:px-32 my-24'>
       <div className='text-center '>
@@ -22,7 +23,7 @@ const AiTools = () => {
                  hover:-translate-y-1 transition-all duration-300 
                  cursor-pointer"
      onClick={()=>user && navigate(tool.path)}>
-            <tool.icon className='w-12 h-12 p-3 text-white rounded-x1 'style={{background:`liner-gradient(to bottom, ${tool.bg.from},)`}}/>
+            <tool.Icon className='w-12 h-12 p-3 text-white rounded-x1 'style={{background:`liner-gradient(to bottom, ${tool.bg.from},)`}}/>
             <h3 className='mt-6 mb-3 text-lg font-semibold'>{tool.title}</h3>
             <p className='text-gray-400 text-sm max-w-[95%]'>{tool.description}</p>
 

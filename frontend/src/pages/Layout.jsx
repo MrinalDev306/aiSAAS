@@ -1,16 +1,16 @@
 import React, { useState } from 'react'
 import { Outlet, useNavigate } from 'react-router-dom'
 import { assets } from '../assets/assets'
-import { Menu, Sidebar, X } from 'lucide-react'
-import Sidebar from '../components/Sidebar'
-import {SignIn,useUser} from '@clerk/cleark-react'
+import { Menu,  X } from 'lucide-react'
+import Sidebar from '../components/Sidebar.jsx'
+import {SignIn, useUser} from '@clerk/clerk-react'
 
 const Layout = () => {
   const navigate= useNavigate()
   const [sidebar,setSidebar]=useState(false)
-  const {user}=useUser()
+  const {user}= useUser()
 
-  return ? (
+  return user ? (
     <div className='flex flex-col items-start justify-start h-screen'>
       <nav className='w-full px-8 min-h-12 flex items-center justify-between border-b border-gray-200'>
         <img src={assets.logo} alt=""  onClick={()=>navigate('/')} className='h-10'/> 
@@ -34,7 +34,6 @@ const Layout = () => {
     </div>
   ):(
     <div className='flex items-center justify-center h-screen'>
-
       <SignIn/>
     </div>
   )

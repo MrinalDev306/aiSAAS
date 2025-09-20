@@ -1,9 +1,10 @@
 import React from 'react'
+import { useUser, useClerk } from '@clerk/clerk-react';
 
 
 const Sidebar = ({ sidebar, setSidebar }) => {
 
-    const {user}=useUser();
+    const {user}= useUser();
     const{signOut,openUserProfile}=useClerk()
 
   return (

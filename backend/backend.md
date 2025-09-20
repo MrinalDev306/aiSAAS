@@ -9,3 +9,4 @@
     - @neondatabase/serverless
     - @clerk/express
     - openai
+    - pdf-parse

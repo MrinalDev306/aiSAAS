@@ -3,3 +3,5 @@
 - lucid-react 
 - tailwindcss
 - @clerk/clerk-react 
+- react-hot-toast 
+- axios

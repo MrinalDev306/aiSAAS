@@ -24,12 +24,12 @@ const Sidebar = ({ sidebar, setSidebar }) => {
 
   return (
     <div className={`w-60 bg-white border-gray-200 flex flex-col justify-between items-center max-sm:absolute top-14 bottom-0${sidebar ? 'translate-x-0' : 'max-sm:-translate-x-full'}transition-all duration-400 ease-in-out `}>
-      <div className='my-7 w-full'>
+      <div className='my-7 w-full text-center'>
         <img src={user.imageUrl} alt="avatar" className='w-13 rounded-full mx-auto' />
         <h1>{user.fullName}</h1>
-        <div className='px-6 mt-5 text-sm text-gray-600 dont-medium'>
+        <div className='px-6  mt-5 text-sm text-gray-600 dont-medium'>
           {navItems.map(({ to, label, Icon }) => (
-            <NavLink key={to} to={to} end={to === '/ai'} onClick={() => setSidebar(false)} className={({ isActive }) => `bx-3.5 py-2.5 flex items-center gap-3 rounded ${isActive ? 'bg-gradient-to-r from-[#d2782f] to-[#d1b475] text-white' : ''}`} >
+            <NavLink key={to} to={to} end={to === '/ai'} onClick={() => setSidebar(false)} className={({ isActive }) => `bx-3.5 py-2.5  flex items-center justify-center gap-3 rounded ${isActive ? 'bg-gradient-to-r from-[#d2782f] to-[#d1b475] text-white' : ''}`} >
 
               {({isActive}) => (
                 <>
@@ -49,7 +49,7 @@ const Sidebar = ({ sidebar, setSidebar }) => {
       <div className='w-full border-t border-gray-200 p-4 px-7 flex items-center justify-betweem' >
 
         <div oneClick={openUserProfile} className='flex gap-2 items-center cursor-pointer'>
-          <img src={user.imageUrl} claasname='w-5 rounded-full' alt="" />
+          <img src={user.imageUrl} className='w-5 rounded-full' alt="" />
           <div>
             <h1 className='text-sm font-medium'
             >{user.fullName}</h1>

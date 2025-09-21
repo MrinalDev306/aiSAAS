@@ -16,11 +16,11 @@ const Layout = () => {
         <img src={assets.logo} alt=""  onClick={()=>navigate('/')} className='h-10'/> 
 
         {
-   sidebar ? <X onClick={()=>setSidebar(false)} className='w-6 h- text-gray-600 sm:hidden'/> :<Menu onClick={()=>setSidebar(true)}  className='w-6 h-6 text-gray-600 sm:hidden'/>
+   sidebar ? <X onClick={()=>setSidebar(false)} className='w-6 h-6 text-gray-600 sm:hidden'/> :<Menu onClick={()=>setSidebar(true)}  className='w-6 h-6 text-gray-600 sm:hidden'/>
         }
       </nav>
 
-        <div className="flex-1 w-full h-[calc(100vh-64px)]">
+        <div className="flex-1 w-full flex h-[calc(100vh-64px)]">
 
         <Sidebar sidebar={sidebar} setSidebar={setSidebar}/>
 

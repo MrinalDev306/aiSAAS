@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { useUser, useClerk } from '@clerk/clerk-react';
+import {Protect, useUser, useClerk } from '@clerk/clerk-react';
 import { Eraser, FileText, Hash, House, LogOut, Scissors,Image, SquarePen, Users } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 
@@ -29,7 +29,7 @@ const Sidebar = ({ sidebar, setSidebar }) => {
         <h1>{user.fullName}</h1>
         <div className='px-6 mt-5 text-sm text-gray-600 dont-medium'>
           {navItems.map(({ to, label, Icon }) => (
-            <NavLink key={to} to={to} end={to === '/ai'} onClick={() => setSidebar(false)} className={({ isActive }) => `bx-3.5 py-2.5 flex items-center gap-3 rounded ${isActive ? 'bg-gradient-to-r from-[#3C81F6] to-[#c97148] text-white' : ''}`} >
+            <NavLink key={to} to={to} end={to === '/ai'} onClick={() => setSidebar(false)} className={({ isActive }) => `bx-3.5 py-2.5 flex items-center gap-3 rounded ${isActive ? 'bg-gradient-to-r from-[#d2782f] to-[#d1b475] text-white' : ''}`} >
 
               {({isActive}) => (
                 <>
@@ -49,11 +49,12 @@ const Sidebar = ({ sidebar, setSidebar }) => {
       <div className='w-full border-t border-gray-200 p-4 px-7 flex items-center justify-betweem' >
 
         <div oneClick={openUserProfile} className='flex gap-2 items-center cursor-pointer'>
-          <img src={user.imageUrl} claasname='w-8 rounded-full' alt="" />
+          <img src={user.imageUrl} claasname='w-5 rounded-full' alt="" />
           <div>
             <h1 className='text-sm font-medium'
             >{user.fullName}</h1>
-            <p className='text-xs text-gray-500'></p>
+            <p className='text-xs text-gray-500'>
+              <Protect plan='premium' fallback='Free'>Premium</Protect></p>
           </div>
 
 

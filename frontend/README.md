@@ -5,3 +5,4 @@
 - @clerk/clerk-react 
 - react-hot-toast 
 - axios
+- react-markdown

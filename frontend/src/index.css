@@ -12,3 +12,11 @@
   --color-primary: #f97316
 
 }
+
+.reset-tw, .reset-tw *{
+  all:revert !important
+}
+
+.cl-drawRoot{
+  z-index: 10;
+}

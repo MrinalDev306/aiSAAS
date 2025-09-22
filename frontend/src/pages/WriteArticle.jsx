@@ -4,6 +4,7 @@ import { Outlet } from 'react-router-dom'
 import axios from 'axios';
 import { useAuth } from '@clerk/clerk-react';
 import toast from 'react-hot-toast';
+import Markdown from 'react-markdown';
 
 axios.defaults.baseURL = import.meta.env.VITE_BASE_URL;
 
@@ -27,6 +28,7 @@ const WriteArticle = () => {
   const onSubmitHandler = async (e) => {
 
     e.preventDefault();
+
     try {
       setLoading(true);
       const prompt = `Write an article about ${input} in ${selectedLength.text}`;
@@ -60,11 +62,11 @@ const WriteArticle = () => {
         <p className=' mt-4 text-sm font-medium'>Article Length</p>
         <div className='mt-3 flex gap-3 flex-wrap sm:max-w-9/11'>
           {articleLength.map((item, index) => (
-            <span onClick={() => setselectedLength(item)} className={`text-xs px-4 py-1 border rounded-full cursor-ponter${selectedLength.text === item.text ? 'bg-blue-50 text-blue-700' : 'text-gray-500 border-gray-300'}`} key={index}>{item.text}</span>
+            <span onClick={() => setselectedLength(item)} className={`text-xs px-4 py-1 border rounded-full cursor-ponter  ${selectedLength.text === item.text ? 'bg-blue-50 text-blue-700' : 'text-gray-500 border-gray-300'}`} key={index}>{item.text}</span>
           ))}
         </div>
         <br />
-        <button disabled={loading} className='w-full flex p-4 rounded-lg justify-center items-center gap-2 bg-gradient-to-r from-[#D68846]'>
+        <button disabled={loading} className='w-full flex p-4 rounded-lg justify-center items-center gap-2 bg-gradient-to-r from-[#D68846]  to-orange-600 text-white'>
           {loading ? <span className='w-4 h-4 my-1 rounded-full border-2 border-t-transparent animate-spin'></span>
           : 
             <Edit className='w-5' />
@@ -91,7 +93,9 @@ const WriteArticle = () => {
           </div>
         ) : (
           <div className='mt-3 h-full overflow-y-scroll text-sm text-slate-600'>
-              <div>{content}</div>
+            <div className="reset-tw">
+              <Markdown>{content}</Markdown>
+            </div>
           </div>
         )}
 

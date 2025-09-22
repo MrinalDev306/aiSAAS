@@ -5,6 +5,7 @@ import axios from 'axios';
 import { v2 as cloudinary } from "cloudinary";
 import fs from "fs"
 import pdf from 'pdf-parse/lib/pdf-parse.js'
+import FormData from "form-data"
 
 const AI = new OpenAI({
     apiKey: process.env.GEMINI_API_KEY,
@@ -78,7 +79,7 @@ export const generateBlogTitle = async (req, res) => {
                 },
             ],
             temperature: 0.7,
-            max_tokens: 100,
+            max_tokens: length,
         });
 
         const content = response.choices[0].message.content
@@ -145,7 +146,7 @@ export const generateImage = async (req, res) => {
 export const removeImageBackground = async (req, res) => {
     try {
         const { userId } = req.auth();
-        const {image} = req.file;
+        const image = req.file;
         const plan = req.plan;
         const free_usage = req.free_usage;
 
@@ -181,7 +182,7 @@ export const removeImageBackground = async (req, res) => {
 export const removeImageObject = async (req, res) => {
     try {
         const { userId } = req.auth();
-        const { object } = req.body;
+        const  object  = req.body;
         const {image} = req.file;
         const plan = req.plan;
         

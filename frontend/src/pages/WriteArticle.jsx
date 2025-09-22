@@ -35,7 +35,7 @@ const onSubmitHandler =async (e)=>{
           ))}
         </div>
         <br/>
-        <button className='w-full flex justify-center items-center gap-2 bg-gradient-to-r from-[#FF6B22]'>
+        <button className='w-full flex justify-center items-center gap-2 bg-gradient-to-r from-[#D68846]'>
           <Edit className='w-5' />
           Generate article
         </button>

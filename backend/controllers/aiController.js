@@ -120,7 +120,7 @@ export const generateImage = async (req, res) => {
         formData.append('prompt', prompt)
 
         const {data} = await axios.post("https://clipdrop-api.co/text-to-image/v1", formData, {
-            headers: {'x-api-key': process.env.CLIPDROP_API_KEY},
+            headers: {'x-api-key': process.env.CLIPDROP_API_KEY, ...formData.getHeaders()},
             responseType: "arraybuffer"
         })
         
@@ -166,8 +166,8 @@ export const removeImageBackground = async (req, res) => {
         })
         console.log(secure_url)
 
-        await sql`INSERT INTO creations (user_id, prompt, content, type, )
-        VALUES (${userId}, 'remove background from the image' , ${secure_url}, 'image')`;
+        await sql`INSERT INTO creations (user_id, prompt, content, type, publish)
+        VALUES (${userId}, 'remove background from the image' , ${secure_url}, 'image',false)`;
 
         res.json({success:true, content: secure_url})
 
@@ -204,8 +204,8 @@ export const removeImageObject = async (req, res) => {
             resource_type: 'image'
         })
 
-        await sql`INSERT INTO creations (user_id, prompt, content, type, )
-        VALUES (${userId}, ${`Removed ${object} from image`} , ${imageUrl}, 'image')`;
+        await sql`INSERT INTO creations (user_id, prompt, content, type, publish)
+        VALUES (${userId}, ${`Removed ${object} from image`} , ${imageUrl}, 'image', false)`;
 
         res.json({success:true, content: imageUrl})
 
@@ -252,8 +252,8 @@ export const resumeReview = async (req, res) => {
 
         const content = response.choices[0].message.content;
 
-        await sql`INSERT INTO creations (user_id, prompt, content, type, )
-        VALUES (${userId}, 'Review the uploaded resume' , ${content}, 'resume-review')`;
+        await sql`INSERT INTO creations (user_id, prompt, content, type, publish)
+        VALUES (${userId}, 'Review the uploaded resume' , ${content}, 'resume-review', false)`;
 
 
         res.json({success:true, content: content})

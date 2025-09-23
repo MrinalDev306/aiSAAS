@@ -136,8 +136,14 @@ export const generateImage = async (req, res) => {
         res.json({success:true, content: secure_url})
 
     } catch (error) {
-        console.log("this is the image error: " , error.message);
-        res.json({success: false, message: (error.message || "Internal server error") })
+        if(error.response){
+            console.error("API Error:", error.response.data.toString());
+            // Send a user-friendly error message from the API response
+            const errorMessage = JSON.parse(error.response.data.toString()).error || "Failed to generate image due to an API error.";
+            return res.status(500).json({ success: false, message: errorMessage });
+        }
+        console.error("Generic Error in generateImage:", error.message);
+        return res.status(500).json({ success: false, message: "An internal server error occurred." });
     }
 }
 
@@ -183,7 +189,7 @@ export const removeImageObject = async (req, res) => {
     try {
         const { userId } = req.auth();
         const  object  = req.body;
-        const {image} = req.file;
+        const image = req.file;
         const plan = req.plan;
         
 

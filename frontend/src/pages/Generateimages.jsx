@@ -1,6 +1,6 @@
 import { Image, Sparkle, Sparkles } from 'lucide-react'
 import React, { useState } from 'react'
-
+import axios from "axios"
 import { useAuth } from '@clerk/clerk-react'
 import { Toaster, toast } from 'react-hot-toast'
 
@@ -22,20 +22,21 @@ const Generateimages = () => {
   const onSubmitHandler = async (e) => {
     e.preventDefault();
     try {
-      setLoading(true);
-      const prompt = `Generate a blog title for the keyword ${input} in the category ${selectedCategory}`
+      setLoading(true)
 
-      const { data } = await axios.post('/api/ai/generate-blog-title', { prompt }, { headers: { Authorization: `Bearer ${await getToken()}` } })
-
-      if (data.success) {
+      const prompt = `Generate an image of ${input} in the style ${selectedStyle}`
+      const {data} = await axios.post('api/ai/generate-image', {prompt, publish}, {headers: {Authorization: `Bearer ${await getToken()}`}});
+      
+      if(data.success){
         setContent(data.content)
       }
-      else {
-        toast.error(error.message)
+      else{
+        toast.error(data.message)
       }
     } catch (error) {
       toast.error(error.message)
     }
+    setLoading(false)
   }
   return (
     <div className='h-full overflow-y-scroll p-6 flex items-start flex-wrap gap-4 text-slate-700'>
@@ -62,7 +63,6 @@ const Generateimages = () => {
             <label htmlFor="" className='relative cursor-pointer'>
               <input type="checkbox"
               onChange={(e)=>setPublish(e.target.checked)}
-              
               checked={publish}
               className='sr-only peer'/>
 
@@ -84,22 +84,20 @@ const Generateimages = () => {
       <div className='w-full max-w-lg p-4 bg-white rounded-lg flex flex-col vorder border-gray-200 min-h-96'>
         <div className='flex items-center gap-3'>
           <Image className='w-5 h-5 text-[#e78738]' />
-          <h1 className='text-xl font-semibold'>Generated titles</h1>
+          <h1 className='text-xl font-semibold'>Generated Image</h1>
         </div>
 
         {!content ? (
           <div className='flex-1 flex justify-center items-center'>
             <div className='text-sm flex flex-col items-center gap-5 text-gray-400'>
               <Image className='w-9 h-9 text-[#e78738]' />
-              <p>Enter a topic and click "Generated title" to get started</p>
+              <p>Enter a topic and click "Generated Image" to get started</p>
             </div>
 
           </div>
         ) : (
           <div className='mt-3 h-full overflow-y-scroll text-sm text-slate-600'>
-            <div className='reset-tw'>
-              <Markdown>{content}</Markdown>
-            </div>
+            <img src={content} alt="image" className='w-full  h-full'/>
           </div>
         )}
 

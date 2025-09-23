@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { useUser } from '@clerk/clerk-react'
 import { Heart } from 'lucide-react';
-
+import { dummyPublishedCreationData } from '../assets/assets.js';
 
 const Community = () => {
 
@@ -10,7 +10,7 @@ const Community = () => {
   const {user}=useUser()
 
   const fetchCreations=async()=>{
-    setCreations(dummyPublishCreationsData)
+    setCreations(dummyPublishedCreationData)
   }
 
   useEffect(()=>{
@@ -24,7 +24,7 @@ const Community = () => {
       <div className='bg-white h-full w-full rounded-x1 overflow-y-scroll'>
         {creations.map((creation,index)=>(
         <div key={index} className='relative group inline-block pl-3 pt-3 w-full sm:max-w-1/2'>
-          <img src={creation.CONTENT} alt="" className='w-full h-full object-cover rounded-lg' />
+          <img src={creation.content} alt="" className='w-full h-full object-cover rounded-lg' />
           <div className='absolute bottom-0 top-0 left-3 flex gap-2 items-end justify-end group-hover:justify-between p-3 group-hover:bg-gradient-to-b from-transparent to-black/80 text-white rounded-lg'>
 
             <p className='text-sm hidden group-hover:block'>{creation.prompt}</p>

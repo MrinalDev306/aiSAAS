@@ -84,7 +84,7 @@ const ReviewResume = () => {
           <div className='flex-1 flex justify-center items-center'>
             <div className='text-sm flex flex-col items-center gap-5 text-gray-400'>
               <FileText className='w-9 h-9 text-[#e78738]' />
-              <p>Upload an resume and click "Review Resume" to get started</p>
+              <p>Upload an document and click "Review " to get started</p>
             </div>
           </div>
         ) : (

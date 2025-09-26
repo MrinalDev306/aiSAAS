@@ -29,7 +29,7 @@ const Sidebar = ({ sidebar, setSidebar }) => {
         <h1>{user.fullName}</h1>
         <div className='px-6  mt-5 text-sm text-gray-600 dont-medium'>
           {navItems.map(({ to, label, Icon }) => (
-            <NavLink key={to} to={to} end={to === '/ai'} onClick={() => setSidebar(false)} className={({ isActive }) => `bx-3.5 py-2.5  flex items-center justify-center gap-3 rounded ${isActive ? 'bg-gradient-to-r from-[#d2782f] to-[#d1b475] text-white' : ''}`} >
+            <NavLink key={to} to={to} end={to === '/ai'} onClick={() => setSidebar(false)} className={({ isActive }) => `bx-3.5 py-2.5  flex items-center justify-center gap-3 rounded ${isActive ? 'bg-gradient-to-r from-[#ef6e04] to-[#d76b58] text-white' : ''}`} >
 
               {({isActive}) => (
                 <>
